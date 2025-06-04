@@ -1,6 +1,4 @@
 
----
-
 # 🐳 How to Set Up a Node.js App with Docker and Hot Reload Using Nodemon (Node.js + MongoDB + Redis + Docker + Hot Reload Setup Guide)
 
 This guide shows you how to set up a Dockerized Node.js application with:
