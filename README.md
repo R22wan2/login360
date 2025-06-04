@@ -1,6 +1,8 @@
 
 # 🐳 How to Set Up a Node.js App with Docker and Hot Reload Using Nodemon (Node.js + MongoDB + Redis + Docker + Hot Reload Setup Guide)
 
+Learn how to build a live-reloading Node.js development environment using Docker and Nodemon. This step-by-step guide helps you containerize your app, enable hot reload, and optionally integrate MongoDB and Redis for full-stack development - perfect for rapid backend development and modern DevOps workflows.
+
 This guide shows you how to set up a Dockerized Node.js application with:
 
 * 🔁 Hot reload using **Nodemon**
