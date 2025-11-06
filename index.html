@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Information</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      width: 350px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      margin: 10px 0;
+      font-size: 22px;
+      color: #333;
+    }
+
+    p {
+      color: #555;
+      margin: 5px 0;
+    }
+
+    button {
+      background: #007bff;
+      border: none;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="userCard">
+    <img id="userImage" src="https://via.placeholder.com/100" alt="User Image">
+    <h2 id="userName">Loading...</h2>
+    <p id="userEmail"></p>
+    <p id="userRole"></p>
+    <button id="refreshBtn">Refresh User</button>
+  </div>
+
+  <script>
+    const users = [
+      {
+        name: "Rizwan",
+        email: "rizwan@example.com",
+        role: "Full Stack Developer",
+        image: "https://i.pravatar.cc/100?img=1"
+      },
+      {
+        name: "Sarah",
+        email: "sarah@example.com",
+        role: "UI/UX Designer",
+        image: "https://i.pravatar.cc/100?img=2"
+      },
+      {
+        name: "Michael",
+        email: "michael@example.com",
+        role: "DevOps Engineer",
+        image: "https://i.pravatar.cc/100?img=3"
+      }
+    ];
+
+    const nameEl = document.getElementById("userName");
+    const emailEl = document.getElementById("userEmail");
+    const roleEl = document.getElementById("userRole");
+    const imageEl = document.getElementById("userImage");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    function loadUser() {
+      const randomUser = users[Math.floor(Math.random() * users.length)];
+      nameEl.textContent = randomUser.name;
+      emailEl.textContent = randomUser.email;
+      roleEl.textContent = randomUser.role;
+      imageEl.src = randomUser.image;
+    }
+
+    refreshBtn.addEventListener("click", loadUser);
+
+    // Load a user on page load
+    loadUser();
+  </script>
+
+</body>
+</html>

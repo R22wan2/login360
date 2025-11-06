@@ -1,8 +1,11 @@
 require('dotenv').config();
-const http = require('http');
+const express = require('express');
 const mongoose = require('mongoose');
 const Redis = require('ioredis');
+const path = require('path');
 const { fun1 } = require('./server');
+
+const app = express();
 
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URI)
@@ -16,12 +19,14 @@ const redis = new Redis({
 });
 redis.set('hello', 'world');
 
-const server = http.createServer((req, res) => {
-  res.end('Hello, World! ' + new Date());
-});
-
 fun1();
 
-server.listen(process.env.PORT || 3000, () => {
-  console.log(`🚀 Server running at http://localhost:${process.env.PORT || 3000}`);
+// Serve the HTML file
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`🚀 Server running at http://localhost:${PORT}`);
 });
